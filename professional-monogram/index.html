@@ -25,6 +25,12 @@ em{font:italic 400 1.06em/1 var(--serif);letter-spacing:0}
 nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:20;display:flex;gap:4px;padding:6px;background:color-mix(in srgb,var(--card) 80%,transparent);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px;max-width:calc(100% - 24px);overflow-x:auto}
 nav a{text-decoration:none;font-size:14px;font-weight:500;padding:10px 16px;border-radius:999px;white-space:nowrap}
 nav a:hover{background:var(--line)}
+#thm{width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer;align-self:center;transition:transform .4s,background .3s}
+#thm:hover{transform:rotate(30deg);border-color:var(--acc)}
+#thm svg{width:18px;height:18px;grid-area:1/1;transition:opacity .3s,transform .4s}
+#thm .moon{opacity:0;transform:scale(.5)}
+.dk #thm .sun{opacity:0;transform:scale(.5)}.dk #thm .moon{opacity:1;transform:none}
+body,.bx,.job,.sk details,nav{transition:background-color .4s,color .4s,border-color .4s}
 nav a.c{background:var(--ink);color:var(--bg)}
 nav a.c:hover{background:var(--acc);color:#fff}
 
@@ -144,7 +150,7 @@ footer h2 em{color:var(--acc)}
 <body>
 <div id="load" aria-hidden="true"><span>Adithya Rangarajan — Portfolio 2026</span><b id="pct">0</b></div>
 <div id="cur" aria-hidden="true"></div>
-<nav><a href="#about">About</a><a href="#services" class="h">Services</a><a href="#experience">Experience</a><a href="#skills" class="h">Skills</a><a href="#contact" class="c">Contact</a></nav>
+<nav><a href="#about">About</a><a href="#services" class="h">Services</a><a href="#experience">Experience</a><a href="#skills" class="h">Skills</a><button type="button" id="thm" aria-label="Switch to dark mode"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button><a href="#contact" class="c">Contact</a></nav>
 
 <header class="hero">
  <div id="mono" aria-hidden="true"><span>A</span><span>R</span></div>
@@ -245,6 +251,14 @@ $('sk').innerHTML=R.skills.map((s,i)=>`<details class="rv"${i<2?' open':''}><sum
 $('ed').innerHTML=R.edu.map(e=>`<div class="rv"><b>${e[2]}</b><h3>${esc(e[0])}</h3><p>${esc(e[1])}</p></div>`).join('');
 const words=['Python','Machine Learning','PyTorch','NLP','TensorFlow','Snowflake','Hugging Face','Tableau','LLaMA','Recommendation Systems','SQL','AWS SageMaker'];
 $('mq').innerHTML=[...words,...words].map(w=>`<span>${w}</span>`).join('');
+
+/* theme switch */
+const rt=document.documentElement,tb=$('thm');
+const isDark=()=>rt.dataset.theme?rt.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const setT=t=>{rt.dataset.theme=t;rt.classList.toggle('dk',t==='dark');tb.setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode');try{localStorage.setItem('ar-theme',t)}catch(e){}};
+let saved=null;try{saved=localStorage.getItem('ar-theme')}catch(e){}
+setT(saved||(isDark()?'dark':'light'));
+tb.addEventListener('click',()=>setT(isDark()?'light':'dark'));
 
 /* loader */
 const L=$('load'),P=$('pct');let n=0;
