@@ -135,9 +135,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  #out{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+/* effects */
+#prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--g);box-shadow:0 0 10px var(--g);z-index:60}
+#spot{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(420px circle at var(--mx,-999px) var(--my,-999px),rgba(92,242,160,.07),transparent 60%)}
+#ring{position:fixed;left:0;top:0;width:28px;height:28px;border:1.5px solid var(--g);border-radius:50%;pointer-events:none;z-index:61;transform:translate(-99px,-99px);transition:width .2s,height .2s,background .2s;mix-blend-mode:screen}
+#ring.big{width:54px;height:54px;background:rgba(92,242,160,.12)}
+@media(hover:none){#ring{display:none}}
+.gl{position:relative;display:inline-block}
+.gl::before,.gl::after{content:attr(data-t);position:absolute;inset:0;opacity:0;pointer-events:none}
+.gl::before{color:#ff3d7f;transform:translate(-3px,0);clip-path:inset(0 0 55% 0)}
+.gl::after{color:#3dd6ff;transform:translate(3px,0);clip-path:inset(55% 0 0 0)}
+.gl.on::before,.gl.on::after,.gl:hover::before,.gl:hover::after{opacity:.8;animation:gx .35s steps(2) infinite}
+@keyframes gx{0%{clip-path:inset(10% 0 60% 0);transform:translate(-4px,1px)}50%{clip-path:inset(60% 0 8% 0);transform:translate(4px,-1px)}100%{clip-path:inset(35% 0 35% 0);transform:translate(-2px,0)}}
+#role::after{content:"_";animation:b 1s steps(1) infinite;color:var(--g)}
+.card,.wk,.sk,.stats div{transform-style:preserve-3d;will-change:transform}
+.tilt{transition:transform .15s ease-out!important}
+#mx{position:fixed;inset:0;z-index:70;pointer-events:none;opacity:0;transition:opacity .6s}
+#mx.on{opacity:.9}
 </style>
 </head>
 <body>
+<div id="prog"></div><div id="spot"></div><div id="ring" aria-hidden="true"></div><canvas id="mx" aria-hidden="true"></canvas>
 <nav><div class="wrap"><b><span class="dot"></span>adithya@ml:~$</b><span class="sp"></span>
 <a href="#about">about</a><a href="#build" class="h">build</a><a href="#work" class="h">work</a><a href="#stack">stack</a><a href="#log">experience</a><a href="#edu" class="h">education</a><a href="#contact">contact</a><a href="https://www.linkedin.com/in/adithya-rangarajan-594a55221/" target="_blank" rel="noopener">linkedin ↗</a></div></nav>
 
@@ -146,7 +165,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div class="wrap">
  <div>
   <p class="kicker">&gt; Data Scientist · Applied AI/ML · Analytics &amp; BI</p>
-  <h1>Adithya Rangarajan<span>Data Scientist.</span></h1>
+  <h1><span class="gl" data-t="Adithya Rangarajan" id="nm" style="display:inline-block;color:inherit;text-shadow:none">Adithya Rangarajan</span><span id="role">Data Scientist.</span></h1>
   <p class="lede">I deliver predictive models, NLP and recommendation systems for enterprise clients, then ship the results as Tableau dashboards people actually act on. 11 years in data and tech, 4+ of them in applied AI/ML. Based in Chennai, India.</p>
   <div class="btns"><a class="btn" href="#log">git log --career</a><a class="btn o" href="#contact">./contact.sh</a><a class="btn o" href="https://www.linkedin.com/in/adithya-rangarajan-594a55221/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
  </div>
@@ -269,7 +288,8 @@ const C={
   <span class="pr">experience</span>   career log
   <span class="pr">education</span>    degrees
   <span class="pr">contact</span>      get in touch
-  <span class="pr">clear</span>        clear screen`),
+  <span class="pr">clear</span>        clear screen
+  <span class="d">psst… try</span> <span class="pr">matrix</span>`),
  whoami:()=>line('Adithya Rangarajan · Data Scientist · Applied AI/ML · Analytics & BI · Chennai, IN'),
  about:()=>{line('11 yrs in data & tech, 4+ in ML. Predictive models, NLP,\nrecommenders, and the dashboards that make them useful.');line('<span class="d">→ scrolling to about.md</span>');go('about')},
  skills:()=>{line(skills.map(s=>`<span class="a">${s[0]}</span>  ${esc(s[1].slice(0,4).join(', '))}…`).join('\n'));line('<span class="d">→ full list in pip list --mine</span>');},
@@ -278,6 +298,7 @@ const C={
  contact:()=>{line('email  <a href="mailto:radithya23@gmail.com">radithya23@gmail.com</a>\nphone  <a href="tel:+919566238140">+91 95662 38140</a>\nlinked <a href="https://www.linkedin.com/in/adithya-rangarajan-594a55221/" target="_blank" rel="noopener">in/adithya-rangarajan</a>');go('contact')},
  clear:()=>{out.querySelectorAll('p').forEach(p=>p.remove())},
  ls:()=>line('about.md  what-i-build/  stack.txt  career.log  education.txt  contact.sh'),
+ matrix:()=>{line('<span class="pr">wake up, neo…</span> follow the white rabbit.');rain()},
  sudo:()=>line('<span class="a">nice try.</span> but you can hire me without root → type <span class="pr">contact</span>'),
  'sudo hire-me':()=>C.sudo()
 };
@@ -299,14 +320,44 @@ let bi=0;const step=()=>{if(bi<boot.length){line(boot[bi++]);setTimeout(step,red
 step();
 
 /* neural net background */
-const cv=$('#net'),x=cv.getContext('2d');let nodes=[],W,H;
+const cv=$('#net'),x=cv.getContext('2d');let nodes=[],W,H;const mouse={x:-999,y:-999};
 const size=()=>{W=cv.width=cv.clientWidth;H=cv.height=cv.clientHeight;nodes=Array.from({length:Math.min(70,Math.floor(W*H/16000))},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3}))};
 const ro=new ResizeObserver(size);ro.observe(cv);
 const draw=()=>{x.clearRect(0,0,W,H);for(const n of nodes){n.x+=n.vx;n.y+=n.vy;if(n.x<0||n.x>W)n.vx*=-1;if(n.y<0||n.y>H)n.vy*=-1}
  for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const a=nodes[i],b=nodes[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<130){x.strokeStyle=`rgba(92,242,160,${(1-d/130)*.25})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+ {const r=cv.getBoundingClientRect(),mx2=mouse.x-r.left,my2=mouse.y-r.top;for(const n of nodes){const d=Math.hypot(n.x-mx2,n.y-my2);if(d<180){x.strokeStyle=`rgba(92,242,160,${(1-d/180)*.6})`;x.beginPath();x.moveTo(n.x,n.y);x.lineTo(mx2,my2);x.stroke()}}}
  x.fillStyle='#5cf2a0';for(const n of nodes){x.beginPath();x.arc(n.x,n.y,1.6,0,7);x.fill()}
  if(!reduce)requestAnimationFrame(draw)};
 requestAnimationFrame(draw);
+
+/* ---------- effects ---------- */
+if(!reduce){
+ /* scroll progress */
+ const pg=$('#prog');addEventListener('scroll',()=>{pg.style.width=(scrollY/(document.documentElement.scrollHeight-innerHeight)*100)+'%'},{passive:true});
+ /* cursor ring + spotlight */
+ const ring=$('#ring'),root=document.documentElement;let rx=-99,ry=-99,tx=-99,ty=-99;
+ addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;root.style.setProperty('--mx',tx+'px');root.style.setProperty('--my',ty+'px');mouse.x=e.clientX;mouse.y=e.clientY});
+ const follow=()=>{rx+=(tx-rx)*.2;ry+=(ty-ry)*.2;ring.style.transform=`translate(${rx-ring.offsetWidth/2}px,${ry-ring.offsetHeight/2}px)`;requestAnimationFrame(follow)};follow();
+ document.addEventListener('pointerover',e=>ring.classList.toggle('big',!!e.target.closest('a,button,input')));
+ /* glitch name every few seconds */
+ const nm=$('#nm');setInterval(()=>{nm.classList.add('on');setTimeout(()=>nm.classList.remove('on'),280)},4200);
+ /* typing role */
+ const roles=['Data Scientist.','Applied AI/ML.','Analytics & BI.','NLP + RecSys.'];let ri=0;const rl=$('#role');
+ const typeR=async()=>{for(;;){await new Promise(r=>setTimeout(r,2600));const cur=rl.textContent;for(let i=cur.length;i>=0;i--){rl.textContent=cur.slice(0,i);await new Promise(r=>setTimeout(r,35))}ri=(ri+1)%roles.length;const nx=roles[ri];for(let i=1;i<=nx.length;i++){rl.textContent=nx.slice(0,i);await new Promise(r=>setTimeout(r,70))}}};typeR();
+ /* scramble headings on reveal */
+ const glyph='!<>-_\\/[]{}=+*^?#01';
+ const scr=el=>{const fin=el.textContent;let f=0;const tot=fin.length*2+10;const t=setInterval(()=>{el.textContent=fin.split('').map((c,i)=>c===' '?' ':(f/2>i?c:glyph[Math.floor(Math.random()*glyph.length)])).join('');if(++f>tot){clearInterval(t);el.textContent=fin}},28)};
+ const hio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){scr(e.target);hio.unobserve(e.target)}}),{threshold:.6});
+ document.querySelectorAll('h2').forEach(h=>hio.observe(h));
+ /* count-up stats */
+ const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const b=e.target,m=b.textContent.match(/^(\D*)(\d+)(.*)$/);if(!m)return;const end=+m[2];let s=null;const st=ts=>{s??=ts;const k=Math.min(1,(ts-s)/1200);b.textContent=m[1]+Math.round(end*(1-(1-k)**3))+m[3];if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}),{threshold:.6});
+ document.querySelectorAll('.stats b').forEach(b=>cio.observe(b));
+ /* 3D tilt */
+ document.addEventListener('pointermove',e=>{const c=e.target.closest('.card,.wk,.sk,.stats div');document.querySelectorAll('.tilt').forEach(t=>{if(t!==c){t.style.transform='';t.classList.remove('tilt')}});if(!c)return;const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;c.classList.add('tilt');c.style.transform=`perspective(700px) rotateX(${-py*8}deg) rotateY(${px*8}deg) translateY(-3px)`});
+}
+/* matrix rain (terminal easter egg: type matrix) */
+function rain(){if(reduce)return;const c=$('#mx'),g=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const fs=16,cols=Math.floor(c.width/fs),dr=Array(cols).fill(0).map(()=>Math.random()*-50);c.classList.add('on');const ch='アイウエオカキクケコ01ABCDEFxyz<>/';let t0=performance.now();
+ const f=ts=>{g.fillStyle='rgba(0,0,0,.08)';g.fillRect(0,0,c.width,c.height);g.fillStyle='#5cf2a0';g.font=fs+'px JetBrains Mono';dr.forEach((y,i)=>{g.fillText(ch[Math.floor(Math.random()*ch.length)],i*fs,y*fs);dr[i]=y*fs>c.height&&Math.random()>.97?0:y+1});if(ts-t0<4500)requestAnimationFrame(f);else{c.classList.remove('on');setTimeout(()=>g.clearRect(0,0,c.width,c.height),700)}};requestAnimationFrame(f)}
 
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
