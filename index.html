@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adithya Rangarajan — Data Scientist</title>
+<meta name="claude:search" content="A terminal-style personal portfolio for a data scientist. Visitors watch a boot sequence, type shell commands like help, skills and experience into a working prompt, then scroll through a git-log career timeline, a pip-style skills list and contact details. Dark phosphor-green developer look, like a hacker console or command line resume.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0f0c;--bg2:#111712;--line:#223026;--ink:#d8e6dc;--dim:#7f9586;--g:#5cf2a0;--g2:#2fbf77;--acc:#ffb86b;--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;--sans:'Space Grotesk',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--mono);overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);z-index:50}
+a{color:var(--g)}
+::selection{background:var(--g);color:#000}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:40;background:rgba(11,15,12,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:56px;overflow-x:auto}
+nav b{color:var(--g);white-space:nowrap}
+nav a{color:var(--dim);text-decoration:none;font-size:14px;white-space:nowrap;padding:12px 0}
+nav a:hover,nav a:focus-visible{color:var(--g)}
+nav .sp{flex:1}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 10px var(--g);display:inline-block;margin-right:8px;animation:p 2s infinite}
+@keyframes p{50%{opacity:.35}}
+
+/* hero */
+.hero{position:relative;padding:56px 0 72px;border-bottom:1px solid var(--line);overflow:hidden}
+#net{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.kicker{color:var(--g);font-size:14px;margin:0 0 18px}
+h1{font:700 clamp(44px,7vw,88px)/.98 var(--sans);margin:0 0 22px;letter-spacing:-.02em;color:#f2fff6}
+h1 span{display:block;color:var(--g);text-shadow:0 0 28px rgba(92,242,160,.35)}
+.lede{font-size:16px;color:var(--ink);max-width:52ch;margin:0 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{font:600 15px var(--mono);padding:12px 18px;min-height:44px;border:1px solid var(--g);color:#000;background:var(--g);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center}
+.btn.o{background:transparent;color:var(--g)}
+.btn:hover{box-shadow:0 0 0 3px rgba(92,242,160,.25)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+/* terminal */
+.term{background:#060907;border:1px solid var(--line);border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(92,242,160,.06),0 0 60px rgba(92,242,160,.08);overflow:hidden}
+.bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#0f1511;border-bottom:1px solid var(--line);font-size:13px;color:var(--dim)}
+.bar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.bar i+i{background:#febc2e}.bar i+i+i{background:#28c840}
+.bar span{margin-left:10px}
+#out{height:420px;overflow-y:auto;padding:16px 18px;font-size:14px;line-height:1.55;cursor:text}
+#out p{margin:0;white-space:pre-wrap;word-break:break-word}
+.pr{color:var(--g)}.pa{color:#7cc4ff}.d{color:var(--dim)}.a{color:var(--acc)}.w{color:#f2fff6}
+.inl{display:flex;gap:8px;align-items:center}
+#cmd{flex:1;background:transparent;border:0;outline:0;color:#f2fff6;font:16px var(--mono);caret-color:var(--g);padding:2px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px;border-top:1px solid var(--line);background:#0a0e0b}
+.chips button{font:13px var(--mono);color:var(--g);background:transparent;border:1px solid var(--line);padding:8px 12px;min-height:40px;cursor:pointer}
+.chips button:hover{border-color:var(--g)}
+
+/* sections */
+section{padding:88px 0;border-bottom:1px solid var(--line)}
+.sh{display:flex;align-items:baseline;gap:16px;margin-bottom:40px;flex-wrap:wrap}
+.sh code{color:var(--g);font-size:14px}
+h2{font:700 clamp(32px,4.6vw,52px)/1.05 var(--sans);margin:0;color:#f2fff6;letter-spacing:-.01em}
+h3{font:700 22px/1.2 var(--sans);margin:0;color:#f2fff6}
+
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px}
+.about p{margin:0 0 16px;max-width:64ch}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);align-self:start}
+.stats div{background:var(--bg2);padding:22px}
+.stats b{display:block;font:700 44px/1 var(--sans);color:var(--g)}
+.stats span{font-size:13px;color:var(--dim)}
+
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.wk{border:1px solid var(--line);background:var(--bg2);padding:26px;display:flex;flex-direction:column;gap:12px}
+.wk:hover{border-color:var(--g)}
+.wk b{font:700 40px/1 var(--sans);color:var(--g)}
+.wk .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.wk .tg span{font-size:12px;color:var(--acc);border:1px solid var(--line);padding:3px 8px}
+.wk p{margin:0;font-size:14px;color:var(--ink)}
+.wk small{color:var(--dim);font-size:13px}
+.note{font-size:13px;margin:20px 0 0}
+.builds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{border:1px solid var(--line);background:var(--bg2);padding:24px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--g);transform:translateY(-3px)}
+.card pre{margin:0 0 18px;color:var(--g);font-size:13px;line-height:1.25}
+.card p{margin:10px 0 0;font-size:14px;color:var(--dim)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.sk{border:1px solid var(--line);padding:22px;background:var(--bg2)}
+.sk h3{font:600 15px var(--mono);color:var(--acc);margin-bottom:14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;padding:5px 10px;border:1px solid var(--line);color:var(--ink);background:#0d130f}
+.tags span:hover{border-color:var(--g);color:var(--g)}
+
+/* git log */
+.log{position:relative;border-left:2px solid var(--line);margin-left:8px}
+.ci{position:relative;padding:0 0 48px 32px}
+.ci::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--g)}
+.ci.now::before{background:var(--g);box-shadow:0 0 14px var(--g)}
+.hash{font-size:13px;color:var(--acc)}
+.hash em{font-style:normal;color:var(--dim)}
+.ci h3{margin:6px 0 2px;font-size:clamp(22px,2.6vw,28px)}
+.ci .co{color:var(--g);font-size:14px;margin-bottom:12px}
+.ci ul{margin:0;padding:0;list-style:none;max-width:78ch}
+.ci li{padding-left:22px;position:relative;margin-bottom:8px;font-size:15px}
+.ci li::before{content:"+";position:absolute;left:0;color:var(--g)}
+.tag{font-size:12px;border:1px solid var(--g);color:var(--g);padding:1px 7px;margin-left:8px}
+
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.edu div{border:1px solid var(--line);padding:26px;background:var(--bg2)}
+.edu .yr{color:var(--acc);font-size:13px}
+.edu p{margin:8px 0 0;color:var(--dim);font-size:14px}
+
+.contact{text-align:left}
+.contact h2{font-size:clamp(40px,7vw,84px);line-height:1}
+.contact h2 span{color:var(--g)}
+.mail{display:inline-block;margin:28px 0 16px;font:700 clamp(18px,3vw,30px) var(--mono);color:var(--g);word-break:break-all;text-decoration:none;border-bottom:2px solid var(--g)}
+#copy{margin-left:12px}
+.ph{font-size:clamp(16px,2vw,20px);margin:4px 0 12px}.ph a{text-decoration:none}
+footer{padding:28px 0;color:var(--dim);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.cur{display:inline-block;width:.6em;height:1.05em;background:var(--g);vertical-align:-2px;animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+ .work{grid-template-columns:minmax(0,1fr)}
+ .hero .wrap,.about{grid-template-columns:minmax(0,1fr)}
+ .builds{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #out{height:340px}
+}
+@media(max-width:600px){
+ .builds,.skills,.edu{grid-template-columns:minmax(0,1fr)}
+ section{padding:64px 0}
+ nav a.h{display:none}
+ #out{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b><span class="dot"></span>adithya@ml:~$</b><span class="sp"></span>
+<a href="#about">about</a><a href="#build" class="h">build</a><a href="#work" class="h">work</a><a href="#stack">stack</a><a href="#log">experience</a><a href="#edu" class="h">education</a><a href="#contact">contact</a><a href="https://www.linkedin.com/in/adithya-rangarajan-594a55221/" target="_blank" rel="noopener">linkedin ↗</a></div></nav>
+
+<header class="hero">
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="wrap">
+ <div>
+  <p class="kicker">&gt; Data Scientist · Applied AI/ML · Analytics &amp; BI</p>
+  <h1>Adithya Rangarajan<span>Data Scientist.</span></h1>
+  <p class="lede">I deliver predictive models, NLP and recommendation systems for enterprise clients, then ship the results as Tableau dashboards people actually act on. 11 years in data and tech, 4+ of them in applied AI/ML. Based in Chennai, India.</p>
+  <div class="btns"><a class="btn" href="#log">git log --career</a><a class="btn o" href="#contact">./contact.sh</a><a class="btn o" href="https://www.linkedin.com/in/adithya-rangarajan-594a55221/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+ </div>
+ <div class="term" role="region" aria-label="Interactive terminal">
+  <div class="bar"><i></i><i></i><i></i><span>adithya@ml: ~/portfolio — zsh</span></div>
+  <div id="out" aria-live="polite"></div>
+  <div class="chips" id="chips"></div>
+ </div>
+</div>
+</header>
+
+<main>
+<section id="about"><div class="wrap">
+ <div class="sh rv"><code>$ cat about.md</code><h2>Models in, decisions out.</h2></div>
+ <div class="about">
+  <div class="rv">
+   <p>I'm a data and AI/ML professional with 11 years in data and technology roles, including 4+ years delivering predictive modeling, NLP and recommendation solutions for enterprise clients. I work hands-on with Python machine learning, Hugging Face and LLaMA, and SQL/ETL on Snowflake and Oracle.</p>
+   <p>I partner with data scientists on model validation and threshold tuning, lead Tableau administration and development, and own analytics delivery end to end, from requirements to deployment.</p>
+   <p>I hold a Postgraduate degree in Artificial Intelligence and Machine Learning from Great Lakes with the McCombs School of Business.</p>
+  </div>
+  <div class="stats rv">
+   <div><b>11</b><span>years in data &amp; tech</span></div>
+   <div><b>4+</b><span>years building ML</span></div>
+   <div><b>25%</b><span>team performance lift from automation at Amazon</span></div>
+   <div><b>$4K</b><span>saved a year with an automated task pipeline</span></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="build"><div class="wrap">
+ <div class="sh rv"><code>$ ls ./what-i-build</code><h2>What I build.</h2></div>
+ <div class="builds" id="builds"></div>
+</div></section>
+
+<section id="work"><div class="wrap">
+ <div class="sh rv"><code>$ ls ./selected-work</code><h2>Selected work.</h2></div>
+ <div class="work" id="work-list"></div>
+ <p class="d note">Client work is under NDA, so these are described by outcome rather than by client name.</p>
+</div></section>
+
+<section id="stack"><div class="wrap">
+ <div class="sh rv"><code>$ pip list --mine</code><h2>The stack.</h2></div>
+ <div class="skills" id="skills"></div>
+</div></section>
+
+<section id="log"><div class="wrap">
+ <div class="sh rv"><code>$ git log --career --oneline</code><h2>Experience.</h2></div>
+ <div class="log" id="jobs"></div>
+</div></section>
+
+<section id="edu"><div class="wrap">
+ <div class="sh rv"><code>$ cat education.txt</code><h2>Education.</h2></div>
+ <div class="edu">
+  <div class="rv"><span class="yr">Oct 2024</span><h3>PG Program in Artificial Intelligence &amp; Machine Learning</h3><p>McCombs School of Business · Great Lakes</p></div>
+  <div class="rv"><span class="yr">2014</span><h3>B.Tech, Information Technology</h3><p>Sathyabama University, Chennai</p></div>
+ </div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap rv">
+ <code class="d">$ ./contact.sh --open</code>
+ <h2>Let's build something<br><span>that learns.</span></h2>
+ <a class="mail" href="mailto:radithya23@gmail.com">radithya23@gmail.com</a><button class="btn o" id="copy" type="button">copy</button>
+ <p class="ph">linkedin <a href="https://www.linkedin.com/in/adithya-rangarajan-594a55221/" target="_blank" rel="noopener">in/adithya-rangarajan</a></p>
+ <p class="ph">phone <a href="tel:+919566238140">+91 95662 38140</a></p>
+ <p class="d">Based in Chennai, India. Open to data science and ML roles.</p>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Adithya Rangarajan</span><span>built with vanilla JS · no frameworks were harmed<span class="cur"></span></span></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const builds=[
+ ['Predictive models','  ┌─┐\n ─┘ └─╱\n     ╱','Regression and classification models, evaluated deeply and tuned at the threshold for real business trade-offs.'],
+ ['Recommendation engines',' ● ─ ●\n │ ╳ │\n ● ─ ●','Recommenders for enterprise clients that match the right item to the right user.'],
+ ['NLP applications',' "txt"\n  ↓ ↓\n [tok]','Text pipelines with Hugging Face and LLaMA, from raw language to usable signals.'],
+ ['Analytics & BI',' ▂▅▃▇\n ▃▆▂▅\n ────','Governed Tableau Server/Cloud and production dashboards that track model behavior and performance.']
+];
+const work=[
+ ['ML in production','Model monitoring for enterprise ML','Capgemini · 2022 – now','Built Tableau dashboards that track how data science models behave and perform, so stakeholders can act on results. Paired with deep-dive validation and decision-threshold tuning.',['Python','Tableau','Threshold tuning']],
+ ['25%','Process automation at scale','Amazon · 2015 – 2020','Built reusable tools, dashboards and automations that cut manual work, improving issue reduction and team performance by 25%.',['Automation','Dashboards','S3 / Redshift']],
+ ['$4K/yr','Automated task-assignment pipeline','Amazon','Developed an automated task-assignment pipeline and enhanced an internal tool, saving $4,000 a year.',['Pipelines','Internal tooling']]
+];
+$('#work-list').innerHTML=work.map(w=>`<div class="wk rv"><b>${w[0]}</b><h3>${w[1]}</h3><small>${w[2]}</small><p>${w[3]}</p><div class="tg">${w[4].map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>`).join('');
+$('#builds').innerHTML=builds.map(b=>`<div class="card rv"><pre aria-hidden="true">${esc(b[1])}</pre><h3>${b[0]}</h3><p>${b[2]}</p></div>`).join('');
+
+const skills=[
+ ['machine_learning',['Scikit-learn','TensorFlow','Keras','PyTorch','Predictive Modeling','Regression','Classification','Clustering','Neural Networks','Deep Learning','Model Evaluation','Threshold Tuning']],
+ ['nlp_and_genai',['NLP','Hugging Face','LLaMA','Computer Vision','Recommendation Systems']],
+ ['programming_and_data',['Python','SQL','PL/SQL','Data Analysis','Feature Engineering']],
+ ['data_engineering',['Snowflake','Oracle','SQL Server','MySQL','ETL','Airflow','Astronomer (Azure)']],
+ ['bi_and_viz',['Tableau Desktop','Tableau Server/Cloud admin','Tableau governance','Power BI','Advanced Excel','Data Storytelling']],
+ ['cloud_and_tools',['AWS SageMaker','EC2','S3','Redshift','Git','Rally']]
+];
+$('#skills').innerHTML=skills.map(s=>`<div class="sk rv"><h3>${s[0]}/</h3><div class="tags">${s[1].map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>`).join('');
+
+const jobs=[
+ ['a1f9c3e','Feb 2026 – present','Manager','Capgemini · Chennai',true,['Lead Tableau administration and development for enterprise clients: governing Server/Cloud access, permissions and data sources, and standardizing workbook architecture.','Operationalize model outputs as production Tableau dashboards, iterating as business needs change.','Support data scientists in deep-dive analysis of model results: validating outputs, evaluating performance and tuning decision thresholds.','Own end-to-end delivery of analytics and BI engagements, from requirements to deployment.']],
+ ['7c2e81b','May 2022 – Feb 2026','Senior Consultant','Capgemini · Chennai',false,['Designed, built and deployed predictive models, recommendation engines and NLP applications in Python.','Built Tableau dashboards monitoring model behavior, performance and trends.','Engineered ETL pipelines with optimized SQL and stored procedures across Snowflake and Oracle.','Translated business requirements into AI/ML specs and mentored junior analysts and engineers.']],
+ ['4be07d2','Feb 2021 – May 2022','Technology Analyst','Infosys · Chennai',false,['Delivered Tableau operations and migration projects as a key contributor.','SQL-based trend and anomaly analysis that informed strategic decisions.','Designed and presented Tableau visualizations for non-technical stakeholders.','Worked across the full data lifecycle on MySQL and other platforms.']],
+ ['0d93a5f','Apr 2015 – Aug 2020','Quality Auditor','Amazon · Chennai',false,['Monitored production jobs and applications and resolved P1/P2 incidents.','Built tools, dashboards and automations that improved issue reduction and team performance by 25%.','Analyzed data from S3 and Redshift pipelines for Kindle, ComiXology and Prime Video teams.','Built an automated task-assignment pipeline, saving $4,000 a year.']]
+];
+$('#jobs').innerHTML=jobs.map(j=>`<div class="ci rv${j[4]?' now':''}"><div class="hash">commit ${j[0]} <em>· ${j[1]}</em>${j[4]?'<span class="tag">HEAD</span>':''}</div><h3>${j[2]}</h3><div class="co">${j[3]}</div><ul>${j[5].map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`).join('');
+
+/* terminal */
+const out=$('#out');
+const line=(h,c='')=>{const p=document.createElement('p');p.className=c;p.innerHTML=h;out.insertBefore(p,inl);out.scrollTop=out.scrollHeight;};
+const inl=document.createElement('div');inl.className='inl';
+inl.innerHTML='<span class="pr">adithya@ml</span><span class="d">:</span><span class="pa">~</span><span class="d">$</span><input id="cmd" aria-label="Type a command" autocomplete="off" autocapitalize="off" spellcheck="false">';
+out.appendChild(inl);
+const cmd=$('#cmd');
+const go=id=>document.getElementById(id).scrollIntoView();
+const C={
+ help:()=>line(`<span class="w">available commands</span>
+  <span class="pr">whoami</span>       who is this
+  <span class="pr">about</span>        short bio
+  <span class="pr">skills</span>       the stack
+  <span class="pr">experience</span>   career log
+  <span class="pr">education</span>    degrees
+  <span class="pr">contact</span>      get in touch
+  <span class="pr">clear</span>        clear screen`),
+ whoami:()=>line('Adithya Rangarajan · Data Scientist · Applied AI/ML · Analytics & BI · Chennai, IN'),
+ about:()=>{line('11 yrs in data & tech, 4+ in ML. Predictive models, NLP,\nrecommenders, and the dashboards that make them useful.');line('<span class="d">→ scrolling to about.md</span>');go('about')},
+ skills:()=>{line(skills.map(s=>`<span class="a">${s[0]}</span>  ${esc(s[1].slice(0,4).join(', '))}…`).join('\n'));line('<span class="d">→ full list in pip list --mine</span>');},
+ experience:()=>{line(jobs.map(j=>`<span class="a">${j[0]}</span> ${esc(j[2])} @ ${esc(j[3].split(' ·')[0])} <span class="d">(${j[1]})</span>`).join('\n'));line('<span class="d">→ scrolling to git log</span>');go('log')},
+ education:()=>line('PG, AI & Machine Learning · McCombs / Great Lakes · 2024\nB.Tech, Information Technology · Sathyabama University · 2014'),
+ contact:()=>{line('email  <a href="mailto:radithya23@gmail.com">radithya23@gmail.com</a>\nphone  <a href="tel:+919566238140">+91 95662 38140</a>\nlinked <a href="https://www.linkedin.com/in/adithya-rangarajan-594a55221/" target="_blank" rel="noopener">in/adithya-rangarajan</a>');go('contact')},
+ clear:()=>{out.querySelectorAll('p').forEach(p=>p.remove())},
+ ls:()=>line('about.md  what-i-build/  stack.txt  career.log  education.txt  contact.sh'),
+ sudo:()=>line('<span class="a">nice try.</span> but you can hire me without root → type <span class="pr">contact</span>'),
+ 'sudo hire-me':()=>C.sudo()
+};
+const hist=[];let hi=0;
+const run=v=>{v=v.trim();line(`<span class="pr">adithya@ml</span><span class="d">:</span><span class="pa">~</span><span class="d">$</span> ${esc(v)}`);if(!v)return;hist.push(v);hi=hist.length;const k=v.toLowerCase();const f=C[k]||C[k.split(' ')[0]];f?f():line(`zsh: command not found: ${esc(v)} <span class="d">· try</span> <span class="pr">help</span>`);};
+cmd.addEventListener('keydown',e=>{
+ if(e.key==='Enter'){run(cmd.value);cmd.value='';}
+ else if(e.key==='ArrowUp'&&hist.length){hi=Math.max(0,hi-1);cmd.value=hist[hi];e.preventDefault();}
+ else if(e.key==='ArrowDown'){hi=Math.min(hist.length,hi+1);cmd.value=hist[hi]||'';}
+ else if(e.key==='Tab'){const m=Object.keys(C).find(k=>k.startsWith(cmd.value)&&cmd.value);if(m){cmd.value=m;}e.preventDefault();}
+});
+out.addEventListener('click',e=>{if(e.target.tagName!=='A'&&!getSelection().toString())cmd.focus({preventScroll:true})});
+$('#chips').innerHTML=['help','whoami','skills','experience','contact','sudo hire-me'].map(c=>`<button type="button">${c}</button>`).join('');
+$('#chips').addEventListener('click',e=>{if(e.target.tagName==='BUTTON')run(e.target.textContent)});
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const boot=['<span class="d">[  0.000] booting adithya-os v11.0 …</span>','<span class="d">[  0.142] loading</span> <span class="pr">numpy</span> <span class="pr">pandas</span> <span class="pr">scikit-learn</span> <span class="pr">torch</span>','<span class="d">[  0.311] connecting snowflake warehouse …</span> <span class="pr">ok</span>','<span class="d">[  0.508] model.fit(experience=11y) …</span> <span class="pr">converged</span>','<span class="d">[  0.640] threshold tuned · accuracy aligned with business</span>','','<span class="w">Welcome.</span> I\'m Adithya, a data scientist. Type <span class="pr">help</span> or tap a command below.'];
+let bi=0;const step=()=>{if(bi<boot.length){line(boot[bi++]);setTimeout(step,reduce?0:260)}};
+step();
+
+/* neural net background */
+const cv=$('#net'),x=cv.getContext('2d');let nodes=[],W,H;
+const size=()=>{W=cv.width=cv.clientWidth;H=cv.height=cv.clientHeight;nodes=Array.from({length:Math.min(70,Math.floor(W*H/16000))},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3}))};
+const ro=new ResizeObserver(size);ro.observe(cv);
+const draw=()=>{x.clearRect(0,0,W,H);for(const n of nodes){n.x+=n.vx;n.y+=n.vy;if(n.x<0||n.x>W)n.vx*=-1;if(n.y<0||n.y>H)n.vy*=-1}
+ for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const a=nodes[i],b=nodes[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<130){x.strokeStyle=`rgba(92,242,160,${(1-d/130)*.25})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+ x.fillStyle='#5cf2a0';for(const n of nodes){x.beginPath();x.arc(n.x,n.y,1.6,0,7);x.fill()}
+ if(!reduce)requestAnimationFrame(draw)};
+requestAnimationFrame(draw);
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+$('#copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('radithya23@gmail.com');e.target.textContent='copied ✓'}catch{e.target.textContent='select & copy'}});
+}
+</script>
+</body>
+</html>
